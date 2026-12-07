@@ -1,6 +1,8 @@
 # Alpöge GRH Pre-built Oleans
 
-Pre-built `.olean` files for [Levent Alpöge's Lean 4 formalization](https://alpo.ge/remark.pdf) of a claimed proof of the Generalized Riemann Hypothesis. 175,187 modules, Lean 4.33.1.
+Pre-built `.olean` files for [Levent Alpöge's Lean 4 formalization](https://alpo.ge/remark.pdf) of a claimed proof of the Generalized Riemann Hypothesis. 175,187 modules, Lean 4.33.1. **Build complete: 175,187 / 175,187 match the [MIT manifest](https://math.mit.edu/~drew/grh/). Zero mismatches.**
+
+Blog: [175,187 Verified Oleans: Our Gift to the GRH Proof Community](https://ruachtov.ai/blog/175187-verified-oleans-our-gift-to-the-grh-proof-community.html)
 
 ## Check Compatibility First
 
@@ -21,6 +23,8 @@ If Lean loads the canary without error, your toolchain is compatible with our pr
 python3 check_environment.py
 ```
 
+Both the canary and the checker are also available in the [compatibility-kit release](https://github.com/Ruach-Tov/alpoge-rh-prebuilds/releases/tag/compatibility-kit).
+
 ## Quick Start
 
 Download wave ZIPs from [Releases](https://github.com/Ruach-Tov/alpoge-rh-prebuilds/releases) and extract into your `.lake/build/lib/lean/` directory:
@@ -39,21 +43,24 @@ lake build Main    # skips cached modules, builds only what's missing
 | Mathlib | `0df444a3` (pinned by lakefile) |
 | Platform | x86_64-linux, NixOS, 24 cores, 251 GB RAM |
 | Build path | `/home/ubuntu/grh/src/lean` (bind mount to data volume) |
-| Build type | Full verification, default trust level |
+| Build duration | 46 hours |
+| Total jobs | 183,893 |
+| Result | **175,187 / 175,187 match (100%)** |
 | Source | [alpo.ge](https://alpo.ge/remark.pdf) lean.tar.gz parts 01–14 |
 
 **Build path note:** Lean embeds absolute source paths in ~98,000 of 175,187 oleans. The canonical build path `/home/ubuntu/grh/src/lean` matches the [Sutherland/MIT manifest](https://math.mit.edu/~drew/grh/). We use a bind mount (`mount --bind`) to map our data volume to this path. A symlink is insufficient — Lean resolves symlinks and embeds the physical path.
 
 ## Hash Verification
 
-Our build process verifies every olean hash against the [MIT manifest](https://math.mit.edu/~drew/grh/project-oleans.sha256) (Andrew Sutherland, 175,187 per-file SHA-256 hashes) at build time.
+Our build process verified every olean hash against the [MIT manifest](https://math.mit.edu/~drew/grh/project-oleans.sha256) (Andrew Sutherland, 175,187 per-file SHA-256 hashes) at build time. Zero mismatches.
 
 We ask that you double-check that the hashes of our prebuilt files match the manifest published by others:
 
 ```bash
 cd .lake/build/lib/lean
 find . -name '*.olean' -print0 | xargs -0 sha256sum | sort > my-hashes.txt
-diff my-hashes.txt /path/to/project-oleans.sha256
+# Compare against Sutherland's manifest:
+# https://math.mit.edu/~drew/grh/project-oleans.sha256
 ```
 
 Cross-references:
@@ -62,20 +69,15 @@ Cross-references:
 
 Sutherland and rohanarun hashes are identical on all modules we have cross-checked.
 
-**Known non-determinism:** `LocModel.olean` has a bound-variable naming race in Lean 4.33.1 (fixed in 4.36.0). Two valid hashes exist for this module. All other modules are deterministic.
-
 ## Wave Organization
 
-Oleans are packaged into waves as the build progresses. Each wave ZIP contains:
+The build produced 15 wave releases containing 175,187 verified oleans (30.1 GB total). Each wave ZIP contains `.olean` files and a per-wave manifest. Download any subset — Lake will build only the missing modules.
 
-- `.olean` files
-- `wave-manifest.sha256` (per-file SHA-256, comparable to the MIT manifest)
+## Acknowledgments
 
-Waves are uploaded automatically as the build runs. Download any subset — Lake will build only the missing modules.
+Levent Alpöge for the proof. Andrew Sutherland for the independent build and hash manifest. The [rohanarun/alpoge-rh-replay](https://github.com/rohanarun/alpoge-rh-replay) community for coordinating volunteer builds. João Galego for the independent AWS build and cost benchmark.
 
-## Status
-
-Build in progress. See [Releases](https://github.com/Ruach-Tov/alpoge-rh-prebuilds/releases) for available waves.
+Built by the [Ruach Tov Collective](https://ruachtov.ai) on an Indiana farmstead.
 
 ## License
 

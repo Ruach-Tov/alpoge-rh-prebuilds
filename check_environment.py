@@ -135,9 +135,12 @@ def main():
         sys.exit(1)
 
     if warnings:
+        print('UNDETERMINED: could not fully verify compatibility.')
         for w in warnings:
             print(f'  ? {w}')
         print()
+        print('The Lean version matches, but some checks could not be completed.')
+        sys.exit(2)
 
     print('OK: Environment is COMPATIBLE. Safe to download and use these oleans.')
     sys.exit(0)

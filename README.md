@@ -1,6 +1,6 @@
 # Alpöge GRH Pre-built Oleans
 
-**⚠️ Do not clone this repository.** Cloning downloads 4 GB of git history but does NOT include the olean files. The oleans are published as release assets. Go directly to **[Releases](https://github.com/Ruach-Tov/alpoge-rh-prebuilds/releases)** to download.
+The olean files are published as release assets — download them from **[Releases](https://github.com/Ruach-Tov/alpoge-rh-prebuilds/releases)**.
 
 Pre-built `.olean` files for [Levent Alpöge's Lean 4 formalization](https://alpo.ge/remark.pdf) of a claimed proof of the Generalized Riemann Hypothesis. 175,187 modules, Lean 4.33.1. **Build complete: 175,187 / 175,187 match the [MIT manifest](https://math.mit.edu/~drew/grh/). Zero mismatches.**
 

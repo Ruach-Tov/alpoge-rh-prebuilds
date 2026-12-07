@@ -63,7 +63,7 @@ def get_local_lean_version():
 
 def get_mathlib_commit():
     """Get the Mathlib commit from lake-manifest.json."""
-    for path in ['lake-manifest.json', '../lake-manifest.json']:
+    for path in [os.path.join(project_dir, 'lake-manifest.json'), 'lake-manifest.json', '../lake-manifest.json']:
         if os.path.exists(path):
             with open(path) as f:
                 manifest = json.load(f)
@@ -77,15 +77,31 @@ def main():
     errors = []
     warnings = []
 
+    # Parse arguments:
+    project_dir = '.'
+    olean_path = None
+    for arg in sys.argv[1:]:
+        if arg.startswith('--project='):
+            project_dir = arg.split('=', 1)[1]
+        elif arg == '--project':
+            idx = sys.argv.index(arg)
+            if idx + 1 < len(sys.argv):
+                project_dir = sys.argv[idx + 1]
+        elif os.path.isfile(arg):
+            olean_path = arg
+        elif os.path.isdir(arg):
+            project_dir = arg
+
     print('Alpoge GRH Pre-built Oleans - Environment Check')
     print('=' * 50)
     print(f'Expected: Lean {EXPECTED_LEAN_VERSION} (commit {EXPECTED_LEAN_COMMIT[:12]}...)')
     print(f'Expected: Mathlib {EXPECTED_MATHLIB_COMMIT[:12]}...')
+    if project_dir != '.':
+        print(f'Project: {project_dir}')
     print()
 
     # Check olean file if provided:
-    if len(sys.argv) > 1 and os.path.exists(sys.argv[1]):
-        olean_path = sys.argv[1]
+    if olean_path:
         ov, oc = read_olean_header(olean_path)
         if ov:
             print(f'Olean header: Lean {ov} (commit {oc[:12]}...)')

@@ -2,6 +2,25 @@
 
 Pre-built `.olean` files for [Levent Alpöge's Lean 4 formalization](https://alpo.ge/remark.pdf) of a claimed proof of the Generalized Riemann Hypothesis. 175,187 modules, Lean 4.33.1.
 
+## Check Compatibility First
+
+Before downloading 30 GB of wave ZIPs, verify your environment is compatible.
+
+**Quick test** (recommended): download the 7 KB canary olean and try to load it:
+
+```bash
+curl -LO https://github.com/Ruach-Tov/alpoge-rh-prebuilds/raw/main/canary.olean
+lean canary.olean 2>&1 || echo "INCOMPATIBLE: install Lean 4.33.1"
+```
+
+If Lean loads the canary without error, your toolchain is compatible with our pre-built oleans. If it errors, you need Lean 4.33.1.
+
+**Script check**: run `check_environment.py` to verify Lean version, commit hash, and Mathlib revision:
+
+```bash
+python3 check_environment.py
+```
+
 ## Quick Start
 
 Download wave ZIPs from [Releases](https://github.com/Ruach-Tov/alpoge-rh-prebuilds/releases) and extract into your `.lake/build/lib/lean/` directory:

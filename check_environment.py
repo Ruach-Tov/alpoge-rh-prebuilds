@@ -63,7 +63,10 @@ def get_local_lean_version():
 
 def get_mathlib_commit(project_dir="."):
     """Get the Mathlib commit from lake-manifest.json."""
-    for path in [os.path.join(project_dir, 'lake-manifest.json'), 'lake-manifest.json', '../lake-manifest.json']:
+    search_paths = [os.path.join(project_dir, 'lake-manifest.json')]
+    if project_dir == '.':
+        search_paths += ['../lake-manifest.json']
+    for path in search_paths:
         if os.path.exists(path):
             with open(path) as f:
                 manifest = json.load(f)

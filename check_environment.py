@@ -61,7 +61,7 @@ def get_local_lean_version():
         return None, None
 
 
-def get_mathlib_commit():
+def get_mathlib_commit(project_dir="."):
     """Get the Mathlib commit from lake-manifest.json."""
     for path in [os.path.join(project_dir, 'lake-manifest.json'), 'lake-manifest.json', '../lake-manifest.json']:
         if os.path.exists(path):
@@ -127,7 +127,7 @@ def main():
         errors.append('Could not determine local Lean version. Is lean on your PATH?')
 
     # Check Mathlib:
-    mc = get_mathlib_commit()
+    mc = get_mathlib_commit(project_dir)
     if mc:
         print(f'Local Mathlib: {mc[:12]}...')
         if mc != EXPECTED_MATHLIB_COMMIT:
